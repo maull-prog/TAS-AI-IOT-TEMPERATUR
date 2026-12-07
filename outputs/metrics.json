@@ -1,0 +1,230 @@
+{
+  "audit": {
+    "raw_rows": 97606,
+    "raw_cols": 5,
+    "missing_values": {
+      "id": 0,
+      "room_id/id": 0,
+      "noted_date": 0,
+      "temp": 0,
+      "out/in": 0
+    },
+    "unique_ids": 97605,
+    "exact_duplicate_rows": 1,
+    "duplicate_timestamp_location": 66268,
+    "duplicate_timestamp_temp_location": 60338,
+    "unique_rooms": [
+      "Room Admin"
+    ],
+    "clean_rows": 97605,
+    "date_min": "2018-07-28 07:06:00",
+    "date_max": "2018-12-08 09:30:00",
+    "span_days": 133,
+    "location_counts": {
+      "Out": 77260,
+      "In": 20345
+    },
+    "location_stats": {
+      "In": {
+        "count": 20345,
+        "mean": 30.4539198820349,
+        "std": 2.2381009902456857,
+        "var": 5.00909604253872,
+        "min": 21.0,
+        "q1": 29.0,
+        "median": 31.0,
+        "q3": 32.0,
+        "max": 41.0,
+        "iqr_bounds": [
+          24.5,
+          36.5
+        ],
+        "iqr_outliers": 92,
+        "iqr_outlier_pct": 0.4521995576308675
+      },
+      "Out": {
+        "count": 77260,
+        "mean": 36.26516955733886,
+        "std": 5.717054833738676,
+        "var": 32.68471597197477,
+        "min": 24.0,
+        "q1": 31.0,
+        "median": 37.0,
+        "q3": 40.0,
+        "max": 51.0,
+        "iqr_bounds": [
+          17.5,
+          53.5
+        ],
+        "iqr_outliers": 0,
+        "iqr_outlier_pct": 0.0
+      }
+    }
+  },
+  "split_info": {
+    "total_rows": 2130,
+    "train_rows": 1704,
+    "test_rows": 426,
+    "train_start": "2018-08-10 08:15:00",
+    "train_end": "2018-11-18 08:00:00",
+    "test_start": "2018-11-18 08:15:00",
+    "test_end": "2018-12-08 09:30:00",
+    "train_in_range": [
+      25.0,
+      35.41818181818182
+    ],
+    "test_in_range": [
+      23.454545454545453,
+      31.0
+    ]
+  },
+  "regression_results": [
+    {
+      "Model": "Persistence (Baseline)",
+      "Strategy": "Naive Lag-1",
+      "MAE": 0.37323301372597156,
+      "RMSE": 0.7667344041907922,
+      "R2": 0.7824285213836475,
+      "MAPE_pct": 1.3437543192292927
+    },
+    {
+      "Model": "Ridge Regression",
+      "Strategy": "Direct",
+      "MAE": 0.40089136492870425,
+      "RMSE": 0.7451645663570838,
+      "R2": 0.7944978111066271,
+      "MAPE_pct": 1.444584194743757
+    },
+    {
+      "Model": "Random Forest",
+      "Strategy": "Direct",
+      "MAE": 0.47231849763770417,
+      "RMSE": 0.779789028510734,
+      "R2": 0.7749565888049359,
+      "MAPE_pct": 1.7195540139857735
+    },
+    {
+      "Model": "HistGradientBoosting",
+      "Strategy": "Direct",
+      "MAE": 0.4898289549266196,
+      "RMSE": 0.8388754759733398,
+      "R2": 0.739560377128233,
+      "MAPE_pct": 1.8025124497458591
+    },
+    {
+      "Model": "Ridge Regression",
+      "Strategy": "Delta (Residual)",
+      "MAE": 0.39882144347744086,
+      "RMSE": 0.7447679573856587,
+      "R2": 0.7947165072858406,
+      "MAPE_pct": 1.4373139420629801
+    },
+    {
+      "Model": "Random Forest",
+      "Strategy": "Delta (Residual)",
+      "MAE": 0.37836708664254826,
+      "RMSE": 0.7436273880533694,
+      "R2": 0.7953447855780891,
+      "MAPE_pct": 1.3673201332022622
+    },
+    {
+      "Model": "HistGradientBoosting",
+      "Strategy": "Delta (Residual)",
+      "MAE": 0.4049602796873638,
+      "RMSE": 0.7661902877203308,
+      "R2": 0.7827372129420954,
+      "MAPE_pct": 1.4674345276395753
+    }
+  ],
+  "anomaly_metrics": {
+    "IsolationForest": {
+      "anomalies_total": 88,
+      "anomaly_rate_pct": 4.131455399061033,
+      "anomalies_test": 36,
+      "silhouette_score": 0.3315132627791785
+    },
+    "ZScore_Baseline": {
+      "anomalies_total": 124,
+      "anomaly_rate_pct": 5.821596244131456,
+      "anomalies_test": 64,
+      "silhouette_score": 0.31834053195573614
+    },
+    "overlap_count": 56,
+    "train_stats": {
+      "in_mean": 31.135880744148192,
+      "in_std": 1.9175141428823341,
+      "diff_mean": -0.03148574427568342,
+      "diff_std": 0.5777653894831473
+    }
+  },
+  "scenarios": [
+    {
+      "scenario_name": "Skenario 1: Operasi Siang Normal Terkendali",
+      "predicted_next_in_temp": 29.98,
+      "predicted_delta_temp": -0.02,
+      "anomaly_flag": false,
+      "anomaly_score": 0.0766,
+      "z_score_flag": false,
+      "status_code": "OPTIMAL_STABIL",
+      "priority_level": "NORMAL",
+      "recommended_action": "Pertahankan mode operasi HVAC saat ini; kondisi termal Room Admin stabil dan nyaman.",
+      "reasoning_trace": [
+        "Input sensor: T_in=30.0\u00b0C (sebelumnya 30.0\u00b0C), T_out=39.5\u00b0C, jam=13:00.",
+        "Prediksi Random Forest (Delta): \u0394T=-0.02\u00b0C -> proyeksi 15 menit ke depan T_in=29.98\u00b0C.",
+        "Isolation Forest score=0.0766 -> Normal (Z-Score baseline: Normal).",
+        "Aturan R7 (Default): seluruh indikator berada dalam batas nyaman dan pola normal."
+      ]
+    },
+    {
+      "scenario_name": "Skenario 2: Overheat Ruang Admin (Menyerupai Kejadian 16 Sep 2018)",
+      "predicted_next_in_temp": 37.66,
+      "predicted_delta_temp": -0.84,
+      "anomaly_flag": true,
+      "anomaly_score": -0.0369,
+      "z_score_flag": true,
+      "status_code": "OVERHEAT_PENDINGIN_AKTIF",
+      "priority_level": "TINGGI",
+      "recommended_action": "Aktifkan pendingin (AC) daya penuh pada Room Admin, periksa beban perangkat keras/okupansi, dan pantau ulang dalam 15 menit.",
+      "reasoning_trace": [
+        "Input sensor: T_in=38.5\u00b0C (sebelumnya 36.5\u00b0C), T_out=44.0\u00b0C, jam=14:00.",
+        "Prediksi Random Forest (Delta): \u0394T=-0.84\u00b0C -> proyeksi 15 menit ke depan T_in=37.66\u00b0C.",
+        "Isolation Forest score=-0.0369 -> ANOMALI (Z-Score baseline: Flag).",
+        "Aturan R2 aktif: T_in atau prediksi (37.66\u00b0C) >= ambang kritis 34.0\u00b0C."
+      ]
+    },
+    {
+      "scenario_name": "Skenario 3: Peluang Ventilasi Alami (Malam / Pagi Sejuk)",
+      "predicted_next_in_temp": 31.93,
+      "predicted_delta_temp": -0.27,
+      "anomaly_flag": true,
+      "anomaly_score": -0.0069,
+      "z_score_flag": false,
+      "status_code": "PELUANG_VENTILASI_ALAMI",
+      "priority_level": "SEDANG (Hemat Energi)",
+      "recommended_action": "Buka ventilasi/intake udara luar atau jalankan mode economizer: suhu luar lebih sejuk (26.5\u00b0C) daripada dalam ruangan (32.2\u00b0C).",
+      "reasoning_trace": [
+        "Input sensor: T_in=32.2\u00b0C (sebelumnya 32.0\u00b0C), T_out=26.5\u00b0C, jam=21:00.",
+        "Prediksi Random Forest (Delta): \u0394T=-0.27\u00b0C -> proyeksi 15 menit ke depan T_in=31.93\u00b0C.",
+        "Isolation Forest score=-0.0069 -> ANOMALI (Z-Score baseline: Normal).",
+        "Aturan R3 aktif: proyeksi suhu naik melewati batas nyaman, tetapi udara luar lebih sejuk >= 1.5\u00b0C."
+      ]
+    },
+    {
+      "scenario_name": "Skenario 4: Anomali Penurunan Ekstrem / Dugaan Glitch Sensor (Menyerupai 03 Des 2018)",
+      "predicted_next_in_temp": 23.91,
+      "predicted_delta_temp": 0.91,
+      "anomaly_flag": true,
+      "anomaly_score": -0.0879,
+      "z_score_flag": true,
+      "status_code": "ANOMALI_SENSOR_CEK_FISIK",
+      "priority_level": "KRITIS (Inspeksi Segera)",
+      "recommended_action": "Tahan otomasi HVAC sementara dan kirim teknisi untuk memeriksa sensor/pintu Room Admin. Lonjakan/penurunan suhu mendadak melampaui laju termal wajar.",
+      "reasoning_trace": [
+        "Input sensor: T_in=23.0\u00b0C (sebelumnya 30.0\u00b0C), T_out=42.5\u00b0C, jam=11:00.",
+        "Prediksi Random Forest (Delta): \u0394T=+0.91\u00b0C -> proyeksi 15 menit ke depan T_in=23.91\u00b0C.",
+        "Isolation Forest score=-0.0879 -> ANOMALI (Z-Score baseline: Flag).",
+        "Aturan R1 aktif: |\u0394T aktual|=7.00\u00b0C >= 2.5\u00b0C dan terdeteksi anomali multivariat."
+      ]
+    }
+  ]
+}
